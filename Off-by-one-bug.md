@@ -1,3 +1,4 @@
+This documents the off-by-one bug fixed in commit b4408eefc1ff8183b24c29ac9421b364d3ff126e.
 
 This loop in AuthenticateUserPassword has an insidious off-by-one bug! 
 The first time through the loop the #1 position of newHashBytes is being compared; it should start by comparing the 0th byte! This was testing bytes 1-31 of an array with 0-31 bytes. It never regarded the first byte! 
