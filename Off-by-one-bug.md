@@ -11,6 +11,8 @@ The first time through the loop the #1 position of newHashBytes is being compare
                 }
             }
 
+            return true;
+
 The loop and the return value have been changed to this:
 
             int newHashBytesPosition = 0;
